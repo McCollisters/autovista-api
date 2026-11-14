@@ -252,6 +252,7 @@ jobs:
           # Staging portal hosts call this production API.
           for origin in \
             "https://autovista.mccollisters.com" \
+            "https://auto.mccollisters.com" \
             "https://dogqvekvr5n1p.cloudfront.net" \
             "https://dbx1t9p02mr2s.cloudfront.net"
           do
