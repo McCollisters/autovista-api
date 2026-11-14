@@ -19,7 +19,7 @@ describe("getPortalBaseUrl", () => {
     delete process.env.PUBLIC_APP_URL;
     delete process.env.PORTAL_BASE_URL;
 
-    expect(getPortalBaseUrl()).toBe("https://autovista.mccollisters.com");
+    expect(getPortalBaseUrl()).toBe("https://auto.mccollisters.com");
   });
 
   it("uses localhost only for development and test", () => {
@@ -30,7 +30,7 @@ describe("getPortalBaseUrl", () => {
     expect(getPortalBaseUrl()).toBe("http://localhost:3000");
 
     process.env.NODE_ENV = "production";
-    expect(getPortalBaseUrl()).toBe("https://autovista.mccollisters.com");
+    expect(getPortalBaseUrl()).toBe("https://auto.mccollisters.com");
   });
 
   it("prefers an explicit portal URL", () => {

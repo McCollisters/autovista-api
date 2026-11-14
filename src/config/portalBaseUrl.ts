@@ -1,4 +1,5 @@
-const PRODUCTION_PORTAL = "https://autovista.mccollisters.com";
+const PRODUCTION_PORTAL = "https://auto.mccollisters.com";
+const RETIRED_PORTAL = "https://autovista.mccollisters.com";
 
 const stripTrailingSlash = (url: string) => url.replace(/\/$/, "");
 
@@ -9,14 +10,17 @@ const stripTrailingSlash = (url: string) => url.replace(/\/$/, "");
 const pickStagingOriginFromAllowedOrigins = (): string | null => {
   const raw = process.env.ALLOWED_ORIGINS;
   if (!raw) return null;
-  const prodNorm = PRODUCTION_PORTAL.toLowerCase();
+  const skipped = new Set([
+    PRODUCTION_PORTAL.toLowerCase(),
+    RETIRED_PORTAL.toLowerCase(),
+  ]);
   const parts = raw.split(",").map((o) => o.trim().replace(/\/$/, "")).filter(Boolean);
   for (const o of parts) {
     const lower = o.toLowerCase();
     if (lower.startsWith("http://localhost") || lower.startsWith("https://localhost")) {
       continue;
     }
-    if (lower === prodNorm) continue;
+    if (skipped.has(lower)) continue;
     if (o.startsWith("http://") || o.startsWith("https://")) {
       return o;
     }
