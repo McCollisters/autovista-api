@@ -239,14 +239,15 @@ jobs:
             "PORTAL_BASE_URL:$PORTAL_BASE_URL" \
             "BASE_URL:$BASE_URL" \
             "ORDER_STATUS_BASE_URL:$ORDER_STATUS_BASE_URL" \
-            "ALLOWED_ORIGINS:$ALLOWED_ORIGINS"; do
+            "ALLOWED_ORIGINS:$ALLOWED_ORIGINS" \
+            "DISABLE_CRON_JOBS:true"; do
             KEY="${pair%%:*}"
             VAL="${pair#*:}"
             OPTIONS=$(echo "$OPTIONS" | jq --arg key "$KEY" --arg val "$VAL" \
               '. += [{"Namespace":"aws:elasticbeanstalk:application:environment","OptionName":$key,"Value":$val}]')
           done
 
-          echo "Updating autovista-api-staging portal URL environment variables..."
+          echo "Updating autovista-api-staging environment variables..."
           echo "$OPTIONS" | jq '.'
           echo "$OPTIONS" > /tmp/eb-staging-options.json
           aws elasticbeanstalk update-environment \
